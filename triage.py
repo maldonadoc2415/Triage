@@ -85,5 +85,47 @@ class ERTriageSystem:
                         self.add_to_triage(patient.patient_id)
                         
                 print(f"[*] Database loaded. {len(self.triage_queue)} patients in waiting room.")
-            except json.JSONDecodeError:
+            except json.JSONDecodeError: # AI assistant within VS Code helped with this part
                 print("[!] Database file is corrupted or empty.")
+    
+    def save_data(self): # Saves the current state of the registry to a JSON file
+       print(f"\n[*] Saving data to '{self.filename}'...")
+       export_data = {}
+       for p_id, p in self.registry.items():
+           export_data[p_id] = p.to_dict()
+
+       with open(self.filename, "w") as file:
+           json.dump(export_data, file, indent=4)
+
+       print(f"[*] Data saved successfully.")
+    
+    def register_patient(self):
+        print("\n--- Register New Patient ---")
+        try:
+            name = input("Enter Patient Full Name: ")
+            age = int(input("Enter Patient Age: "))
+            hr = int(input("Enter Heart Rate (BPM): "))
+            pain = int(input("Enter Pain Level (1-10): "))
+            
+            new_patient = Patient(name, age, hr, pain)
+            self.registry[new_patient.patient_id] = new_patient
+            self.add_to_triage(new_patient.patient_id)
+            print(f"\n[*] Registered! ID: {new_patient.patient_id}")
+        except ValueError:
+            print("\n[!] Invalid input. Please enter numbers for Age, HR, and Pain.")
+
+    def add_to_triage(self, patient_id):
+        new_score = self.registry[patient_id].priority_score
+        inserted = False
+        
+        for i in range(len(self.triage_queue)):
+            current_id = self.triage_queue[i]
+            if new_score > self.registry[current_id].priority_score:
+                self.triage_queue.insert(i, patient_id)
+                inserted = True
+                break
+                
+        if not inserted:
+            self.triage_queue.append(patient_id)
+
+
