@@ -1,0 +1,13 @@
+{
+    "394F4B": {
+        "patient_id": "394F4B",
+        "name": "Chris Maldonado",
+        "age": 34,
+        "heart_rate": 101,
+        "pain_level": 10,
+        "status": "Waiting",
+        "time_arrived": "2026-04-30 14:54:41",
+        "time_treated": null,
+        "priority_score": 141.7
+    }
+}
